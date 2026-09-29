@@ -1,0 +1,14 @@
+apify-client
+python-dotenv
+pandas
+numpy
+pydantic
+pydantic-settings
+httpx
+tenacity
+tqdm
+scikit-learn
+matplotlib
+seaborn
+jupyter
+pytest
