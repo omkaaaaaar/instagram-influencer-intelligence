@@ -13,7 +13,7 @@ ACTOR = "apify/instagram-profile-scraper"
 PRICE_PER_PROFILE = 0.0016                   # confirm in Apify billing after a test run
 BUDGET_USD = 9.0                             # per account/token
 TARGET = 3500
-MIN_FOLLOWERS, MAX_FOLLOWERS = 75_000, 1_000_000
+MIN_FOLLOWERS, MAX_FOLLOWERS = 10_000, 1_000_000
 BATCH = 100                                  # profiles per Apify run
 STATE = "state.json"
 OUT_CSV = "influencers.csv"
@@ -100,12 +100,15 @@ def classify(it):
 if os.path.exists(STATE):
     with open(STATE, encoding="utf-8") as f:
         s = json.load(f)
-    queue, seen, results = s["queue"], set(s["seen"]), s["results"]
-    # drop previously saved accounts that fall outside the CURRENT follower range
-    before = len(results)
-    results = {u: v for u, v in results.items() if MIN_FOLLOWERS <= v["followers"] < MAX_FOLLOWERS}
-    if len(results) != before:
-        print(f"Removed {before - len(results)} saved accounts outside {MIN_FOLLOWERS:,}-{MAX_FOLLOWERS:,} followers.")
+    queue, seen = s["queue"], set(s["seen"])
+    # "profiles" stores EVERY public profile ever looked up (any size), so changing the
+    # follower range later never loses data: results are just a filtered view of it.
+    profiles = s.get("profiles", {})
+    for u, v in s.get("results", {}).items():          # migrate older state files
+        profiles.setdefault(u, v)
+    results = {u: v for u, v in profiles.items() if MIN_FOLLOWERS <= v["followers"] < MAX_FOLLOWERS}
+    print(f"Loaded {len(profiles)} stored profiles, {len(results)} in range "
+          f"{MIN_FOLLOWERS:,}-{MAX_FOLLOWERS:,}.")
     total_spent = s.get("total_spent", 0.0)
     if s.get("token_id") == TOKEN_ID:
         spent = s.get("spent", 0.0)
@@ -114,13 +117,13 @@ if os.path.exists(STATE):
         print("New API token detected: per-account budget counter reset to $0.")
 else:
     queue = list(dict.fromkeys(norm(u) for n in ENABLED for u in SEEDS.get(n, [])))
-    seen, results, spent, total_spent = set(queue), {}, 0.0, 0.0
+    seen, results, profiles, spent, total_spent = set(queue), {}, {}, 0.0, 0.0
 
 
 def save():
     tmp = STATE + ".tmp"
     with open(tmp, "w", encoding="utf-8") as f:
-        json.dump({"queue": queue, "seen": list(seen), "results": results,
+        json.dump({"queue": queue, "seen": list(seen), "results": results, "profiles": profiles,
                    "spent": spent, "total_spent": total_spent, "token_id": TOKEN_ID}, f)
     os.replace(tmp, STATE)          # atomic: state file can't be left half-written
 
@@ -196,6 +199,9 @@ try:
             uname = norm(uname)
             niche = classify(it)
             on_niche = niche is not None or not STRICT_NICHE
+
+            if not it.get("private"):
+                profiles[uname] = {"followers": fc, "niche": niche or "other"}
 
             if it.get("private"):
                 rej["private"] += 1
