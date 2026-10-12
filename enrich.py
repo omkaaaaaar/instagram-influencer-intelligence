@@ -302,14 +302,19 @@ COLUMNS = ["instagram_handle", "name", "profile_url", "followers", "account_type
 
 # ------------------------------------------------------------------ io
 def read_targets():
-    with open(INPUT_CSV, newline="", encoding="utf-8") as f:
-        rows = list(csv.DictReader(f))
-    name_col = next((c for c in rows[0] if c.lower() in ("username", "instagram_handle", "handle")), None)
+    # utf-8-sig strips the invisible BOM that Excel adds; header names are also cleaned
+    with open(INPUT_CSV, newline="", encoding="utf-8-sig") as f:
+        reader = csv.DictReader(f)
+        reader.fieldnames = [(h or "").replace("\ufeff", "").strip().lower() for h in reader.fieldnames]
+        rows = list(reader)
+    if not rows:
+        raise SystemExit(f"{INPUT_CSV} has no data rows.")
+    name_col = next((c for c in rows[0] if c in ("username", "instagram_handle", "handle")), None)
     if not name_col:
         raise SystemExit(f"No username column in {INPUT_CSV}. Columns: {list(rows[0])}")
     targets, niche = [], {}
     for r in rows:
-        u = norm(r[name_col])
+        u = norm(r[name_col] or "")
         if u and u not in niche:
             targets.append(u)
             niche[u] = r.get("niche", "")
