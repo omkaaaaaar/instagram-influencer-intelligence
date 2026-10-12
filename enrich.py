@@ -21,7 +21,7 @@ BUDGET_USD = 6.0                         # hard stop for this token (covers 2,10
 BATCH = 100
 POSTS_N = 10                             # engagement/frequency use the most recent N posts
 USE_PAST_RUNS = False                    # Stage A: reuse earlier runs' datasets (off: they belong to another account)
-LIMIT = 20                               # TRIAL: only process the first N usernames. Set to None for all
+LIMIT = None                               # TRIAL: only process the first N usernames. Set to None for all
 RETRY_MISSING = False                    # True = retry usernames previously marked missing
 FREE_ONLY = False                        # True = only read old datasets (Stage A); NEVER start a paid run
 
