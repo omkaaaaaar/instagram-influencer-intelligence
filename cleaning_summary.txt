@@ -1,0 +1,21 @@
+Rows loaded: 3033
+Duplicate handle: removed 0
+Profile private, missing or not returned: removed 1
+No follower count: removed 0
+Followers outside 10,000 to 1,000,000 at scrape time: removed 0
+No recent posts available: removed 5
+Engagement rate filled with category median: 7
+Engagement outliers flagged (> 30%): 424
+Rows in final dataset: 3027
+Empty cells left: 0
+
+Raw rows loaded: 3033
+Final rows: 3027
+Rows removed: 6
+Accounts with a public email: 823
+Accounts with a public phone: 79
+Accounts with any contact route: 1065
+Category counts: Lifestyle 1154, Other 818, Fashion 396, Fitness 273, Tech 259, Travel 127
+Activity: Active (last 30 days) 2747, Moderate (31 to 90 days) 142, Inactive (90+ days) 138
+Median engagement rate: 4.68%
+Median followers: 240,842
