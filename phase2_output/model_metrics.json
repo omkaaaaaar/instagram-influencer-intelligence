@@ -1,0 +1,75 @@
+{
+  "category_classifier": {
+    "cv_accuracy": 0.746,
+    "cv_macro_f1": 0.674,
+    "trained_on_accounts": 2206,
+    "note": "Labels came from keyword rules, so this measures how well text reproduces that tagging.",
+    "other_accounts_reassigned": 378,
+    "other_accounts_total": 808
+  },
+  "top_terms_per_category": {
+    "Fashion": "fashion, saree, outfit, style, grwm, ootd, styled, jewellery, wearing, dress",
+    "Fitness": "gym, health, fitness, athlete, workout, protein, diet, running, gymmotivation, bodybuilding",
+    "Lifestyle": "creator, beauty, moment, couple, makeup, moments, food, vlog, mom, lifestyle",
+    "Tech": "iphone, tech, chatgpt, technology, pro, laptop, techtips, startup, techreels, iphone pro",
+    "Travel": "travel, traveller, traveling, traveldiaries, travelling, vacation, trek, tourism, trip, explorer"
+  },
+  "engagement_model": {
+    "model": "RandomForestRegressor (target: log engagement rate)",
+    "trained_on_accounts": 3020,
+    "cv_r2": 0.032,
+    "cv_mae_pct_points": 7.191,
+    "baseline_mae_pct_points": 8.036,
+    "features_used": [
+      "log_followers",
+      "posting_per_month",
+      "gap_cv",
+      "hashtag_diversity",
+      "hashtag_entropy",
+      "avg_hashtags_per_post",
+      "video_share",
+      "carousel_share",
+      "avg_caption_words",
+      "cta_share",
+      "question_share",
+      "emoji_per_post",
+      "mention_share",
+      "sentiment",
+      "log_ff_ratio",
+      "verified",
+      "business",
+      "final_category",
+      "account_type",
+      "content_type"
+    ]
+  },
+  "automation_model": {
+    "model": "Logistic regression on hashtags, posting pattern, content mix, category",
+    "trained_on_accounts": 3021,
+    "positive_accounts": 196,
+    "negative_accounts": 2825,
+    "cv_roc_auc": 0.806,
+    "cv_average_precision": 0.242,
+    "baseline_positive_rate": 0.065,
+    "note": "Labels are the rule-based automation rating (High or Medium = 1, Low = 0), not confirmed facts."
+  },
+  "hashtags_linked_to_automation": [
+    "#\u3042\u3089\u3086\u308b\u8ffd\u3044\u304b\u3051\u3063\u3053\u3092\u7e70\u308a\u5e83\u3052\u308b",
+    "#aitools",
+    "#skincare",
+    "#fyp\u30b7",
+    "#couplegoals",
+    "#cbse",
+    "#reelindia",
+    "#selfimprovement",
+    "#model",
+    "#ai"
+  ],
+  "ranking_weights": {
+    "engagement": 0.35,
+    "vs_expected": 0.15,
+    "activity": 0.2,
+    "reach": 0.15,
+    "automation": 0.15
+  }
+}

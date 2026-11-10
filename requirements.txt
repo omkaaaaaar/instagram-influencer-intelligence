@@ -12,3 +12,7 @@ matplotlib
 seaborn
 jupyter
 pytest
+nltk
+plotly
+streamlit
+openpyxl
